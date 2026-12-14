@@ -6,7 +6,6 @@ import { useEngineeringSpecification } from '../hooks/useEngineeringSpecificatio
 import { useRequirementsExtraction } from '../hooks/useRequirementsExtraction';
 import { useRequirementsIntelligence } from '../hooks/useRequirementsIntelligence';
 import { useSelectablePrds } from '../hooks/useSelectablePrds';
-import { useShellHeight } from '../hooks/useShellHeight';
 import { useToast } from '../hooks/useToast';
 import { useWorkspaceRoute } from '../hooks/useWorkspaceRoute';
 import { HelpCentrePage } from '../pages/HelpCentrePage';
@@ -93,11 +92,6 @@ const PrdWorkspaceBody: React.FC<PrdWorkspaceBodyProps> = ({
   const [focusedFindingId, setFocusedFindingId] = useState<string | null>(null);
   const [selectedTeamLens, setSelectedTeamLens] =
     useState<ActiveTeamLens>('engineering');
-  const workspaceContentRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    workspaceContentRef.current?.scrollTo({ top: 0 });
-  }, [section]);
 
   const {
     status: pageStatus,
@@ -424,7 +418,7 @@ const PrdWorkspaceBody: React.FC<PrdWorkspaceBodyProps> = ({
         </nav>
       </aside>
 
-      <div ref={workspaceContentRef} className="ads-workspace-content">
+      <div className="ads-workspace-content">
         {page && (
           <WorkspacePrdHeader
             page={page}
@@ -633,7 +627,6 @@ export const GlobalWorkspaceView: React.FC = () => {
     refreshHealthCheck,
   } = useAppStatus();
   const { toasts, showToast, dismissToast } = useToast();
-  useShellHeight();
 
   const [isSwitchModalOpen, setIsSwitchModalOpen] = useState(false);
   const [hasUnsavedDrafts, setHasUnsavedDrafts] = useState(false);
@@ -642,7 +635,6 @@ export const GlobalWorkspaceView: React.FC = () => {
   >(undefined);
 
   const switchDialogRef = useRef<HTMLDialogElement | null>(null);
-  const mainRef = useRef<HTMLElement | null>(null);
 
   const {
     isLoading: isLoadingDirectory,
@@ -662,7 +654,6 @@ export const GlobalWorkspaceView: React.FC = () => {
     if (!isReady) {
       return;
     }
-    mainRef.current?.scrollTo({ top: 0 });
     if (
       typeof window !== 'undefined' &&
       typeof window.scrollTo === 'function'
@@ -755,14 +746,7 @@ export const GlobalWorkspaceView: React.FC = () => {
         </AdsSectionMessage>
       )}
 
-      <main
-        ref={mainRef}
-        className={`ads-global-main ${
-          isReady && view === 'workspace' && pageId
-            ? 'ads-global-main--workspace'
-            : ''
-        }`.trim()}
-      >
+      <main className="ads-global-main">
         {!isReady && (
           <AdsWorkspaceSkeleton
             title="Initialising PRD Lenses..."
@@ -805,7 +789,7 @@ export const GlobalWorkspaceView: React.FC = () => {
         )}
 
         {isReady && pageId && (
-          <div hidden={view !== 'workspace'} className="ads-workspace-host">
+          <div hidden={view !== 'workspace'}>
             <PrdWorkspaceBody
               key={pageId}
               pageId={pageId}

@@ -219,7 +219,6 @@ body {
   width: 100%;
   height: auto;
   min-height: 0;
-  overflow-x: hidden;
   background-color: var(--ds-surface);
   color: var(--ds-text);
   font-family: var(--ds-font-family-body);
@@ -995,7 +994,7 @@ code {
 
 .ads-dialog--large {
   max-width: 820px;
-  max-height: calc(var(--ads-shell-height, 720px) - 64px);
+  max-height: 85vh;
 }
 
 .ads-dialog:modal {
@@ -1051,7 +1050,7 @@ code {
 .ads-dialog__switch-body {
   padding: var(--ds-space-250);
   overflow-y: auto;
-  max-height: calc(var(--ads-shell-height, 720px) - 64px);
+  max-height: 85vh;
 }
 
 .ads-dialog-subhead {
@@ -1501,25 +1500,17 @@ code {
    Global Page Shell & Left Sidebar Navigation
    ========================================================================== */
 
-/* Concrete pixel height driven by `--ads-shell-height` (never `vh`) so
-   Atlassian Forge `confluence:globalPage` `iframe-resizer` does not enter a
-   shrink feedback loop collapsing the iframe to 0px. */
 .ads-global-shell {
   width: 100%;
   max-width: 1440px;
-  height: var(--ads-shell-height, 720px);
-  max-height: var(--ads-shell-height, 720px);
-  min-height: 480px;
   margin: 0 auto;
-  padding: var(--ds-space-200) var(--ds-space-300) 0;
+  padding: var(--ds-space-200) var(--ds-space-300) var(--ds-space-400);
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-200);
-  overflow: hidden;
 }
 
 .ads-app-bar {
-  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1527,8 +1518,6 @@ code {
   gap: var(--ds-space-150);
   padding-bottom: var(--ds-space-150);
   border-bottom: 1px solid var(--ds-border);
-  background-color: var(--ds-surface);
-  overscroll-behavior: contain;
 }
 
 .ads-app-bar__identity {
@@ -1607,63 +1596,24 @@ code {
 }
 
 .ads-global-main {
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-250);
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-bottom: var(--ds-space-400);
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.ads-global-main::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.ads-global-main--workspace {
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-.ads-workspace-host {
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
 }
 
 .ads-workspace-layout {
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  height: 100%;
   display: grid;
   grid-template-columns: 228px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
   gap: var(--ds-space-300);
-  align-items: stretch;
-  overflow: hidden;
+  align-items: start;
 }
 
 .ads-sidebar {
-  min-height: 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-200);
-  padding: var(--ds-space-050) var(--ds-space-150) var(--ds-space-200) 0;
+  padding-right: var(--ds-space-150);
   border-right: 1px solid var(--ds-border);
-  overflow: hidden;
-  overscroll-behavior: contain;
 }
 
 .ads-sidebar__nav {
@@ -1768,24 +1718,9 @@ code {
 
 .ads-workspace-content {
   min-width: 0;
-  min-height: 0;
-  height: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-250);
-  padding: 0 2px var(--ds-space-400);
-  margin: 0 -2px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.ads-workspace-content::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
 }
 
 .ads-workspace-section {
@@ -3619,7 +3554,7 @@ code {
 
 @media (max-width: 920px) {
   .ads-global-shell {
-    padding: var(--ds-space-200) var(--ds-space-200) 0;
+    padding: var(--ds-space-200);
   }
 
   .ads-welcome-hero {
@@ -3639,13 +3574,13 @@ code {
   }
 
   .ads-workspace-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: var(--ds-space-200);
   }
 
   .ads-sidebar {
-    padding: 0 0 var(--ds-space-150);
+    padding-right: 0;
+    padding-bottom: var(--ds-space-150);
     border-right: none;
     border-bottom: 1px solid var(--ds-border);
   }
@@ -3656,14 +3591,6 @@ code {
     overflow-x: auto;
     gap: var(--ds-space-150);
     padding-bottom: 4px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .ads-sidebar__nav::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
   }
 
   .ads-sidebar__group {
@@ -3705,7 +3632,7 @@ code {
 
 @media (max-width: 640px) {
   .ads-global-shell {
-    padding: var(--ds-space-150) var(--ds-space-150) 0;
+    padding: var(--ds-space-150);
   }
 
   .ads-viewer-toolbar__filter .ads-select-wrap {

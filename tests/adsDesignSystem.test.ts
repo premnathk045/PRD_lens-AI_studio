@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import test from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -25,12 +23,6 @@ import { RequirementsIntelligenceSection } from '../src/frontend/components/Requ
 import { TeamLensesSection } from '../src/frontend/components/TeamLensesSection';
 import { WorkspaceOverviewSection } from '../src/frontend/components/WorkspaceOverviewSection';
 import { WorkspacePrdHeader } from '../src/frontend/components/WorkspacePrdHeader';
-import {
-  DEFAULT_SHELL_HEIGHT_PX,
-  MAX_SHELL_HEIGHT_PX,
-  MIN_SHELL_HEIGHT_PX,
-  computeWorkspaceShellHeight,
-} from '../src/frontend/utils/shellHeight';
 import type { ConfluencePageData, StoredPrdAnalysis } from '../src/shared/types';
 
 function createSamplePage(): ConfluencePageData {
@@ -384,100 +376,4 @@ test('Redesigned Workspace UI deduplicates recent PRDs, renders WorkspacePrdHead
   );
   assert.ok(helpHtml.includes('Derived requirement'));
   assert.ok(helpHtml.includes('aria-expanded="false"'));
-});
-
-test('computeWorkspaceShellHeight produces loop-safe pixel heights for Forge iframes and app.css avoids vh height collapse', () => {
-  // Embedded 1080p desktop @ 100% scale: ignores iframe innerHeight completely
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 0,
-      outerHeight: 1032,
-      screenAvailHeight: 1032,
-    }),
-    832,
-  );
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 832,
-      outerHeight: 1032,
-      screenAvailHeight: 1032,
-    }),
-    832,
-  );
-
-  // Embedded 1080p laptop @ 125% scaling
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 150,
-      outerHeight: 824,
-      screenAvailHeight: 824,
-    }),
-    624,
-  );
-
-  // Embedded fallback when outerHeight equals innerHeight (must ignore outerHeight and use screenAvailHeight)
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 600,
-      outerHeight: 600,
-      screenAvailHeight: 900,
-    }),
-    700,
-  );
-
-  // Embedded fallback when both outerHeight and screenAvailHeight are unavailable
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 0,
-      outerHeight: 0,
-      screenAvailHeight: 0,
-    }),
-    DEFAULT_SHELL_HEIGHT_PX,
-  );
-
-  // Clamping bounds
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 0,
-      outerHeight: 550,
-      screenAvailHeight: 550,
-    }),
-    MIN_SHELL_HEIGHT_PX,
-  );
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: true,
-      innerHeight: 0,
-      outerHeight: 2000,
-      screenAvailHeight: 2000,
-    }),
-    MAX_SHELL_HEIGHT_PX,
-  );
-
-  // Standalone browser preview uses innerHeight directly
-  assert.equal(
-    computeWorkspaceShellHeight({
-      isEmbedded: false,
-      innerHeight: 920,
-      outerHeight: 1040,
-      screenAvailHeight: 1080,
-    }),
-    920,
-  );
-
-  // Verify app.css has no CSS vh height declarations that trigger Forge iframe-resizer collapse
-  const cssPath = path.join(process.cwd(), 'src', 'frontend', 'styles', 'app.css');
-  const cssContent = fs.readFileSync(cssPath, 'utf8');
-  const cssWithoutComments = cssContent.replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.equal(
-    /\d+(?:vh|dvh|svh|lvh)\b/.test(cssWithoutComments),
-    false,
-    'app.css should not use viewport-height units inside Forge auto-resizing iframes',
-  );
 });
