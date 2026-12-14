@@ -6,6 +6,7 @@ import { useEngineeringSpecification } from '../hooks/useEngineeringSpecificatio
 import { useRequirementsExtraction } from '../hooks/useRequirementsExtraction';
 import { useRequirementsIntelligence } from '../hooks/useRequirementsIntelligence';
 import { useSelectablePrds } from '../hooks/useSelectablePrds';
+import { useShellHeight } from '../hooks/useShellHeight';
 import { useToast } from '../hooks/useToast';
 import { useWorkspaceRoute } from '../hooks/useWorkspaceRoute';
 import { HelpCentrePage } from '../pages/HelpCentrePage';
@@ -632,6 +633,7 @@ export const GlobalWorkspaceView: React.FC = () => {
     refreshHealthCheck,
   } = useAppStatus();
   const { toasts, showToast, dismissToast } = useToast();
+  useShellHeight();
 
   const [isSwitchModalOpen, setIsSwitchModalOpen] = useState(false);
   const [hasUnsavedDrafts, setHasUnsavedDrafts] = useState(false);
